@@ -1,164 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Projects | Vincent Wallstein</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects | Vincent Wallstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout concept: a defense-tech spec sheet. Black field, hairline rules, condensed uppercase type, content set in a label column and a content column. */
-:root{
-  --bg:#000; --bg2:#0b0b0b; --fg:#f2f2f2; --muted:#8d8d8d; --line:#262626; --inv-bg:#f2f2f2; --inv-fg:#000;
-  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){--bg:#f3f3f3;--bg2:#fff;--fg:#0a0a0a;--muted:#5e5e5e;--line:#d2d2d2;--inv-bg:#0a0a0a;--inv-fg:#f3f3f3;color-scheme:light}
-}
-:root[data-theme="light"]{--bg:#f3f3f3;--bg2:#fff;--fg:#0a0a0a;--muted:#5e5e5e;--line:#d2d2d2;--inv-bg:#0a0a0a;--inv-fg:#f3f3f3;color-scheme:light}
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto}
-.label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px}
-.brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-.links{display:flex;gap:6px 22px;flex-wrap:wrap}
-.links a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:1px solid transparent}
-.links a:hover,.links a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--fg)}
-
-/* hero */
-.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;opacity:.55;
-  -webkit-mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%)}
-.hero .wrap{position:relative;padding-block:clamp(56px,11vw,140px) clamp(48px,8vw,96px);display:flex;flex-direction:column;gap:28px}
-h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(56px,15vw,176px);line-height:.88;letter-spacing:-.005em;margin:0;text-wrap:balance}
-.lede{max-width:46ch;font-size:clamp(18px,2.4vw,22px);margin:0;color:var(--fg)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--fg);padding:14px 22px;display:inline-flex;gap:10px;align-items:center;background:transparent;color:var(--fg);cursor:pointer}
-.btn:hover{background:var(--inv-bg);color:var(--inv-fg)}
-.btn.solid{background:var(--inv-bg);color:var(--inv-fg)}
-.btn.solid:hover{background:transparent;color:var(--fg)}
-
-/* sections */
-section{border-bottom:1px solid var(--line)}
-.sec{display:grid;grid-template-columns:1fr;gap:20px;padding-block:clamp(40px,7vw,88px)}
-@media(min-width:860px){.sec{grid-template-columns:220px minmax(0,1fr);gap:48px}}
-h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5vw,56px);line-height:1;margin:0 0 20px;letter-spacing:.005em;text-wrap:balance}
-.sec p{margin:0 0 16px;max-width:62ch}
-.sec p.big{font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:34ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line);margin-top:28px}
-.fact{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0;min-width:0}
-.fact b{display:block;font-family:var(--display);font-size:24px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;margin-top:6px}
-
-/* project cards on home */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:1px solid var(--line)}
-.card{padding:24px;border-right:1px solid var(--line);margin-right:-1px;display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--bg);min-width:0}
-.card:hover{background:var(--bg2)}
-.card h3{font-family:var(--display);font-size:28px;line-height:1.05;text-transform:uppercase;margin:0}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.card .go{margin-top:auto;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-
-.gallery{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:650px){.gallery{grid-template-columns:1fr 1fr}}
-.project-visual video{display:block;width:100%;height:auto;max-height:560px;background:#080808}
-/* project rows */
-.proj{display:grid;grid-template-columns:1fr;gap:28px;padding-block:clamp(36px,6vw,72px);border-bottom:1px solid var(--line)}
-.proj:last-of-type{border-bottom:0}
-@media(min-width:900px){.proj{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px}}
-.proj h2{font-size:clamp(34px,5.4vw,60px);margin:10px 0 18px}
-.proj p{margin:0 0 14px;max-width:60ch}
-.spec{margin:0;border:1px solid var(--line);align-self:start;background:var(--bg2)}
-.spec div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
-.spec div:last-child{border-bottom:0}
-.spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px;margin:0}
-.spec dd{margin:0}
-
-/* page head */
-.pagehead .wrap{padding-block:clamp(44px,8vw,100px) clamp(28px,5vw,56px)}
-.pagehead h1{font-size:clamp(52px,12vw,140px)}
-
-/* resume */
-.rrow{display:grid;grid-template-columns:1fr;gap:6px;padding-block:20px;border-top:1px solid var(--line)}
-.rrow:first-of-type{border-top:0;padding-top:0}
-@media(min-width:760px){.rrow{grid-template-columns:200px minmax(0,1fr);gap:32px}}
-.rrow .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.rrow h3{font-family:var(--display);font-size:26px;text-transform:uppercase;margin:0;line-height:1.1}
-.rrow .role{color:var(--muted);margin:2px 0 8px;font-size:15px}
-.rrow ul{margin:0;padding-left:18px;max-width:68ch}
-.rrow li{margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{font-family:var(--mono);font-size:13px;border:1px solid var(--line);padding:6px 12px}
-.chips li.soft{color:var(--muted);border-style:dashed}
-
-/* linkedin band */
-.band{border-bottom:1px solid var(--line)}
-.band .wrap{padding-block:clamp(48px,8vw,104px);display:flex;flex-direction:column;gap:24px;align-items:flex-start}
-.band h2{font-size:clamp(40px,8vw,104px);margin:0}
-footer{padding-block:28px 40px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{font-size:17px}
-/* restrained motion + project imagery */
-.project-visual{position:relative;overflow:hidden;margin:0 0 26px;border:1px solid var(--line);background:#080808}
-.project-visual img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease;filter:saturate(.88)}
-.project-visual:hover img{transform:scale(1.025);filter:saturate(1.05)}
-.project-visual figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.is-visible{opacity:1;transform:translateY(0)}
-.proj .spec{transition:border-color .25s ease,background .25s ease}
-.proj:hover .spec{border-color:#555}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.project-visual img{transition:none}html{scroll-behavior:auto}}
+:root{--bg:#050505;--panel:#0b0b0b;--fg:#f2f2f2;--muted:#969696;--line:#292929;--accent:#d8d8d8;--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f2f2f0;--panel:#fff;--fg:#111;--muted:#626262;--line:#d2d2d0;--accent:#111;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 var(--body)}a{color:inherit}img,video{display:block;max-width:100%;height:auto}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.label{font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0}.brand{font:700 23px var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.navright{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.navlinks{display:flex;gap:20px;flex-wrap:wrap}.navlinks a{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--fg)}.theme{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:7px 11px;background:var(--panel);color:var(--fg);font:11px var(--mono);cursor:pointer;white-space:nowrap}.themeicon{font-size:15px}
+.pagehead{padding:clamp(48px,9vw,110px) 0 45px;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:center;position:relative}.pagehead:before{content:"";position:absolute;inset:0;background:var(--bg);opacity:.62}.pagehead .wrap{position:relative}.pagehead h1{font:700 clamp(58px,12vw,140px)/.88 var(--display);text-transform:uppercase;margin:18px 0 20px;letter-spacing:.01em}.pagehead p{max-width:60ch;color:var(--muted);margin:0}
+.project{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(28px,5vw,64px);padding:clamp(42px,7vw,82px) 0;border-bottom:1px solid var(--line);align-items:start}.project h2{font:700 clamp(36px,5.5vw,64px)/.96 var(--display);text-transform:uppercase;margin:10px 0 20px}.project p{max-width:65ch;margin:0 0 15px}.media{margin:26px 0 0}.media img,.media video{width:100%;border:1px solid var(--line);background:var(--panel)}figcaption{font:11px var(--mono);color:var(--muted);letter-spacing:.04em;margin-top:9px}.gallery{display:grid;gap:16px;margin-top:18px}.gallery figure{margin:0}.spec{border:1px solid var(--line);background:var(--panel);margin:0}.spec div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:13px 15px;border-bottom:1px solid var(--line)}.spec div:last-child{border-bottom:0}.spec dt{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0;padding-top:4px}.spec dd{font-size:14px;line-height:1.5;margin:0}.spec dd strong{font-weight:600}.end{padding:42px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}.end a{text-decoration:none}
+.project.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.project.reveal.visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.project.reveal{opacity:1;transform:none;transition:none}}@media(max-width:780px){.project{grid-template-columns:1fr}.nav{align-items:flex-start}.navright{justify-content:flex-end;gap:12px}.navlinks{gap:12px}.spec div{grid-template-columns:82px 1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-
-/* Minimal theme switch */
-.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--bg2);color:var(--fg);font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.theme-toggle .theme-icon{font-size:15px;line-height:1}
-.nav .wrap{gap:14px}
-@media(max-width:650px){.nav .wrap{align-items:flex-start}.nav .links{order:3;width:100%}.theme-toggle{margin-left:auto}}
-
-</head><body>
-<header class="nav"><div class="wrap">
-<a class="brand" href="index.html">V. Wallstein</a>
-<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/vincentwallstein/" target="_blank" rel="noopener">LinkedIn &#8599;</a></nav><button class="theme-toggle" type="button"><span class="theme-icon" aria-hidden="true">☾</span><span>Dark</span></button>
-</div></header>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">V. Wallstein</a><div class="navright"><nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/vincentwallstein/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><button class="theme" id="themeToggle" type="button" aria-label="Switch to light mode"><span class="themeicon" id="themeIcon">☾</span><span id="themeText">Dark</span></button></div></div></header>
 <main>
-<section class="pagehead"><div class="wrap"><span class="label">Projects</span><h1>Selected work</h1></div></section>
-<section><div class="wrap">
-<article class="proj reveal" id="emals"><div><span class="label">CU Boulder / Jan to May 2026</span><h2>Electromagnetic Aircraft Launch System</h2><p>Our team built a scaled electromagnetic aircraft launch system inspired by the Navy’s EMALS technology. The project explored how electromagnetic launch concepts could support lower-emission aircraft takeoff, with guidance from Navy engineers.</p><p>I led the project overview and outline, then drove the SolidWorks design and prototyping of the coil assemblies and launch sled. I also worked on circuit integration, connecting the mechanical prototype with the electrical model and iterating the parts for fit and function.</p><figure class="project-visual"><img src="images/emals-assembly.jpg" alt="Finished scaled electromagnetic aircraft launch system prototype with red-wound coils along the launch track" loading="lazy"><figcaption><span>Finished prototype</span><span>Mechanical and circuit integration</span></figcaption></figure><div class="gallery"><figure class="project-visual"><img src="images/emals-coil-iterations.jpg" alt="Three iterations of the electromagnetic coil housing design" loading="lazy"><figcaption><span>Coil assembly iterations</span></figcaption></figure><figure class="project-visual"><img src="images/emals-sled-iterations.jpg" alt="Six iterations of the launch sled design" loading="lazy"><figcaption><span>Launch sled iterations</span></figcaption></figure></div></div><dl class="spec"><div><dt>Role</dt><dd>Project overview and outline; coil and sled design/prototyping</dd></div><div><dt>Tools / Skills</dt><dd>SolidWorks, circuit integration, 3D printing, mechanical prototyping, subsystem integration</dd></div><div><dt>Result</dt><dd>Best in Section at the CU Boulder Spring 2026 Engineering Design Expo; special recognition from ThinkOrbital for ingenuity and resourcefulness.</dd></div></dl></article><article class="proj reveal" id="drone"><div><span class="label">Personal project / Jan 2026 to present</span><h2>Autonomous Security Drone</h2><p>This project is a drone concept for motion-triggered surveillance, real-time tracking, and user notification. The goal is to combine autonomous sensing with a compact, practical airframe.</p><p>I am developing the mechanical frame and electrical layout, including how the sensors, flight controller, and power system fit and connect. Working through those interfaces early has helped resolve compatibility and packaging issues before fabrication.</p><figure class="project-visual"><img src="images/drone-frame-design.jpg" alt="CAD concept of a compact quadcopter frame with a raised electronics deck" loading="lazy"><figcaption><span>Initial autonomous drone frame design</span></figcaption></figure></div><dl class="spec"><div><dt>Role</dt><dd>Mechanical and electrical development</dd></div><div><dt>Tools / Skills</dt><dd>SolidWorks, 3D printing, electrical layout, wiring, subsystem integration</dd></div><div><dt>Status</dt><dd>In progress</dd></div></dl></article><article class="proj reveal" id="fsae"><div><span class="label">Formula SAE / Sep 2025 to present</span><h2>Carbon Fiber Validation</h2><p>On CU Boulder Racing’s Aerodynamics and Chassis subteams, I help evaluate carbon-fiber alternatives for suspension components including push rods, tie rods, and toe links.</p><p>I designed and 3D-printed test jigs and inserts, and helped develop the validation procedure and timeline. Because the parts vary in length, diameter, and thickness, the design work focuses on accommodating multiple geometries without needing a separate jig for every configuration.</p><figure class="project-visual"><img src="images/carbon-rod-jig-concept.jpg" alt="CAD mock-up of a jig concept for holding a carbon rod during testing" loading="lazy"><figcaption><span>Carbon-rod jig concept</span></figcaption></figure></div><dl class="spec"><div><dt>Role</dt><dd>Test jig design and validation planning</dd></div><div><dt>Tools / Skills</dt><dd>SolidWorks, 3D printing, fixture design, test planning</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl></article><article class="proj reveal" id="nitinol"><div><span class="label">Starlight Cardiovascular / May to July 2026</span><h2>Nitinol Stent Analysis</h2><p>I ran regression and statistical modeling on 65+ nitinol stents to measure how manufacturing parameters affect mechanical performance, and presented the findings to company leadership.</p><p>I then designed a 2-factor full factorial DOE to set FDA-defensible manufacturing tolerances for pediatric cardiac stents. A manufacturing constraint created an orthogonality conflict, so I restructured the design to work around it.</p></div><dl class="spec"><div><dt>Role</dt><dd>Intern, Nitinol Engineer</dd></div><div><dt>Tools / Skills</dt><dd>Minitab, Excel, regression, statistical modeling, design of experiments</dd></div><div><dt>Result</dt><dd>Findings presented to company leadership; proposed DOE for manufacturing tolerances</dd></div></dl></article>
-<article class="proj reveal" id="quasar"><div><span class="label">Quasar Medical / Summers 2023 and 2024</span><h2>Medical Tube-Cutting Jig</h2><p>At Quasar Medical, I worked on manufacturing solutions for catheter components, where small changes in how delicate tubing is held can affect cut quality and consistency.</p><p>I designed a trimming jig for micro-tubing that enables a precise cut without clamping or stretching the material. I also developed a tube-cutting solution using a vacuum-channel component for an automated process; the solution was installed in machines producing more than 15,000 units annually.</p><figure class="project-visual"><img src="images/quasar-tube-cutting-jig.jpg" alt="CAD model of a tube-cutting jig assembly for precise micro-tubing trimming" loading="lazy"><figcaption><span>Tube-cutting jig CAD concept</span></figcaption></figure><figure class="project-visual"><video controls preload="metadata" playsinline aria-label="Animation showing how the tube-cutting jig works"><source src="images/quasar-tube-cutting-jig.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption><span>Tube-cutting jig mechanism</span></figcaption></figure></div><dl class="spec"><div><dt>Role</dt><dd>Mechanical engineering intern</dd></div><div><dt>Tools / Skills</dt><dd>CAD, fixture design, precision cutting, manufacturing process improvement</dd></div><div><dt>Result</dt><dd>Vacuum-channel cutting solution installed in production equipment making 15,000+ units annually</dd></div></dl></article>
-</div></section>
-<section class="band"><div class="wrap">
-<span class="label">Connect</span>
-<h2>Let's talk.</h2>
-<p style="margin:0;max-width:52ch">I am looking for a summer 2027 mechanical engineering internship in aerospace, defense, or automotive. The fastest way to reach me is LinkedIn.</p>
-<div class="cta"><a class="btn solid" href="https://www.linkedin.com/in/vincentwallstein/" target="_blank" rel="noopener">Open LinkedIn &#8599;</a></div>
-</div></section>
-</main>
-<footer><div class="wrap"><span class="label">Vincent Wallstein / CU Boulder Mechanical Engineering</span><span class="label"><a href="https://www.linkedin.com/in/vincentwallstein/" target="_blank" rel="noopener">LinkedIn &#8599;</a></span></div></footer>
-
+<section class="pagehead"><div class="wrap"><span class="label">Selected engineering work / design / build / test</span><h1>Projects</h1><p>Hands-on engineering across aerospace, autonomous systems, medical devices, and automotive applications. Project details highlight the context, contributions, and tools behind each build.</p></div></section>
+<div class="wrap">
+<section class="project reveal" id="emals"><div><span class="label">CU Boulder / Spring 2026</span><h2>Electromagnetic Aircraft Launch System</h2>
+<p>Buff Works developed a scaled electromagnetic aircraft launch system (EMALS) to demonstrate the principles behind carrier-based aircraft launch technology. The team built a working prototype on a student-project budget and presented it at the CU Boulder Spring 2026 Engineering Design Expo.</p>
+<p>I contributed to the system design and build, and was responsible for developing the project overview and outline. My work included iterating on the coil assemblies and launch sled, integrating the circuits and hardware, and helping bring the prototype together for demonstration.</p>
+<figure class="media"><img src="emals-assembly.jpg" alt="Finished scaled electromagnetic aircraft launch system prototype"><figcaption>Finished prototype — coil array, track, wiring, and control electronics assembled</figcaption></figure>
+<div class="gallery"><figure><img src="emals-coil-iterations.jpg" alt="CAD iterations of EMALS coil assembly, MK1 through MK3"><figcaption>Coil assembly design iterations</figcaption></figure><figure><img src="emals-sled-iterations.jpg" alt="CAD iterations of the EMALS launch sled, MK1 through MK6"><figcaption>Launch sled design iterations</figcaption></figure></div>
+</div><dl class="spec"><div><dt>Roles</dt><dd>Project overview and outline; mechanical design; prototype integration</dd></div><div><dt>Tools / Skills</dt><dd>CAD, circuit integration, 3D printing, iterative prototyping, electromechanical systems, team coordination</dd></div><div><dt>Result</dt><dd><strong>Best in Section</strong> — CU Boulder Spring 2026 Engineering Design Expo</dd></div></dl></section>
+<section class="project reveal" id="drone"><div><span class="label">Personal project / 2026</span><h2>Autonomous Security Drone</h2>
+<p>A compact autonomous drone concept designed around a security-oriented use case. The project required a mechanical frame that could accommodate the flight hardware, electronics, and supporting subsystems in a practical package.</p>
+<p>I worked on the frame design and mechanical/electrical integration, developing the layout while resolving compatibility and interface challenges between components. Iterative CAD and prototype work helped refine the structure and subsystem fit.</p>
+<figure class="media"><img src="drone-frame-design.jpg" alt="First autonomous security drone frame design in CAD"><figcaption>Initial autonomous drone frame design</figcaption></figure>
+</div><dl class="spec"><div><dt>Roles</dt><dd>Frame design; mechanical and electrical integration</dd></div><div><dt>Tools / Skills</dt><dd>CAD, subsystem interface design, packaging, prototyping, electrical integration</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl></section>
+<section class="project reveal" id="quasar"><div><span class="label">Quasar Medical / Internship</span><h2>Micro-Tubing Cutting Jig</h2>
+<p>At Quasar Medical, manufacturing processes for medical-device components require precise, repeatable handling of delicate micro-tubing. Cutting the tubing without clamping or stretching the material was a key constraint for this fixture.</p>
+<p>I designed a trimming jig to guide the cut while avoiding deformation of the tubing. The concept uses a guided cutting motion to produce a clean, controlled trim, and I created a mechanism animation to communicate how the jig operates.</p>
+<figure class="media"><img src="quasar-tube-cutting-jig.jpg" alt="CAD design of the Quasar Medical micro-tubing cutting jig"><figcaption>Micro-tubing trimming jig — CAD design</figcaption></figure>
+<figure class="media"><video controls preload="metadata" playsinline aria-label="Animation showing the operation of the micro-tubing cutting jig"><source src="quasar-tube-cutting-jig.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Mechanism animation — cutting-jig operation</figcaption></figure>
+</div><dl class="spec"><div><dt>Roles</dt><dd>Fixture design; mechanism concept and visualization</dd></div><div><dt>Tools / Skills</dt><dd>CAD, fixture design, mechanism animation, precision manufacturing, design for manufacturability</dd></div><div><dt>Status</dt><dd>Internship project</dd></div></dl></section>
+<section class="project reveal" id="carbon-rod"><div><span class="label">Formula SAE / Buff Works</span><h2>Carbon Rod Jig Concept</h2>
+<p>Formula SAE composite and suspension work can involve validating alternative components and developing test setups that hold parts consistently. A jig concept can help establish a repeatable arrangement for test or assembly work.</p>
+<p>I created a CAD mock-up of a carbon-rod jig concept as part of the team’s fixture and validation work. The model captures the proposed setup for discussion and refinement.</p>
+<figure class="media"><img src="carbon-rod-jig-concept.jpg" alt="CAD mock-up of a jig concept for carbon rod"><figcaption>Carbon rod jig — CAD concept mock-up</figcaption></figure>
+</div><dl class="spec"><div><dt>Roles</dt><dd>Fixture concept design; CAD mock-up</dd></div><div><dt>Tools / Skills</dt><dd>CAD, fixture design, composite component handling, design iteration</dd></div><div><dt>Status</dt><dd>Concept</dd></div></dl></section>
+</div></main>
+<footer class="wrap end"><span>Vincent Wallstein / Mechanical Engineering / CU Boulder</span><a href="https://www.linkedin.com/in/vincentwallstein/" target="_blank" rel="noopener">LinkedIn ↗</a></footer>
 <script>
-(() => {
- const root=document.documentElement;
- const saved=localStorage.getItem('vw-theme');
- if(saved==='light'||saved==='dark') root.dataset.theme=saved;
- const button=document.querySelector('.theme-toggle');
- function sync(){const light=root.dataset.theme==='light'; if(button){button.innerHTML=light?'<span class="theme-icon" aria-hidden="true">☀</span><span>Light</span>':'<span class="theme-icon" aria-hidden="true">☾</span><span>Dark</span>';button.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');button.setAttribute('aria-pressed',String(light));}}
- if(button){sync();button.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.setItem('vw-theme',root.dataset.theme);sync();});}
- const items=document.querySelectorAll('.reveal');
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
- items.forEach(el=>observer.observe(el));
-})();
+const toggle=document.getElementById('themeToggle');const root=document.documentElement;const icon=document.getElementById('themeIcon');const text=document.getElementById('themeText');
+function setTheme(theme){root.dataset.theme=theme;const light=theme==='light';icon.textContent=light?'☀':'☾';text.textContent=light?'Light':'Dark';toggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');}
+toggle.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+setTheme('dark');const observer=('IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08}):null;document.querySelectorAll('.reveal').forEach(el=>observer?observer.observe(el):el.classList.add('visible'));
 </script>
-
 </body></html>
